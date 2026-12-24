@@ -1,0 +1,8 @@
+metric,value,unit,evidence
+stopping_time,10,s,analytical
+initial_kinetic_energy,300000,J,analytical
+friction_energy,33333.333333,J,analytical
+conversion_loss,40000,J,analytical
+recovered_energy,226666.666667,J,analytical
+recovery_ratio,75.555555556,percent,analytical
+final_soc,50.104938272,percent,analytical
