@@ -1,0 +1,9 @@
+*.asv
+*.m~
+slprj/
+*.slxc
+*_rtw/
+.DS_Store
+Thumbs.db
+.env
+.env.*
