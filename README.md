@@ -1,50 +1,121 @@
-# EV Regenerative Braking
+<div align="center">
 
-**Team Asaksham | MATLAB & Simulink | Research in progress**
+# ⚡ EV Regenerative Braking
 
-Regenerative braking energy recovery modelling and optimization for electric vehicles.
+### Energy Recovery Modelling & Optimization
 
-## Objective
-Develop a reproducible simulation of EV braking, quantify recovered energy and evaluate constrained braking control strategies against a fixed baseline.
+**TEAM ASAKSHAM**
 
-## Baseline V0.1
-A constant-deceleration mathematical model with motor power saturation, conversion efficiency, friction braking and simplified battery SOC estimation.
+![MATLAB](https://img.shields.io/badge/MATLAB-R2026b-orange)
+![Simulink](https://img.shields.io/badge/Simulink-Modelling-blue)
+![Stage](https://img.shields.io/badge/Stage-Preliminary%20baseline-yellow)
+![Validation](https://img.shields.io/badge/Validation-Visual%20only-lightgrey)
 
-| Metric | Analytical prediction |
-|---|---:|
-| Stopping time | 10 s |
-| Initial kinetic energy | 300 kJ |
-| Peak braking power | 60 kW |
-| Recovered energy | 226.667 kJ |
-| Recovery ratio | 75.556% |
-| Final SOC | 50.10494% |
+*Recover energy. Quantify losses. Optimize braking.*
 
-Local Scope photographs are visually consistent with the recovered energy and ratio. Exact numerical validation is pending. These are provisional simulation assumptions, not measured EV performance.
+[Architecture](#system-architecture) · [Results](#baseline-results) · [Reproduce](#reproducibility) · [Roadmap](#development-roadmap)
 
-## Getting started
-MATLAB and Simulink R2026b were used locally. Run `tests/check_analytical_baseline.m` for analytical reference checks. The original locally tested SLX and builder are pending upload.
+</div>
 
-## Repository layout
-- `models/`: Simulink models
-- `scripts/`: model generation
-- `config/`: parameters
-- `tests/`: validation
-- `docs/`: technical documentation
-- `research/`: literature review
-- `datasets/`: driving cycles
-- `results/`: simulation outputs
-- `reports/`: project reports
+---
 
-## Roadmap
-1. V0.1 mathematical baseline and numerical verification
-2. V0.2 road loads and vehicle dynamics
-3. V0.3 motor and battery constraints
-4. V0.4 adaptive braking control
-5. V0.5 standard driving cycles
-6. V0.6 constrained optimization
-7. V1.0 validated model
+## Research objective
 
-## Team
-Team Asaksham — Sumit (lead), Rishabh and Subham.
+Develop a reproducible MATLAB/Simulink framework for evaluating regenerative braking in electric vehicles, comparing energy recovery strategies under equivalent braking demand and physical constraints.
 
-See [baseline documentation](docs/baseline.md) and [changelog](CHANGELOG.md).
+The central research question is whether constrained adaptive braking can increase battery-side recovered energy without compromising stopping performance.
+
+## System architecture
+
+```mermaid
+flowchart LR
+ A[Braking demand] --> B[Vehicle velocity]
+ B --> C[Kinetic energy]
+ B --> D[Braking power]
+ D --> E[Motor power limit]
+ D --> F[Friction brake allocation]
+ E --> F
+ E --> G[Conversion efficiency]
+ G --> H[Recovered energy]
+ H --> I[Battery SOC]
+ D --> J[Total braking energy]
+ H --> K[Recovery ratio]
+ J --> K
+```
+
+The current baseline uses prescribed deceleration, not a closed-loop vehicle plant. Road loads, battery charge acceptance and adaptive control are planned.
+
+## Baseline results
+
+| Metric | Analytical reference | Local evidence |
+|---|---:|---|
+| Initial velocity | 20 m/s | Velocity Scope |
+| Stopping time | 10 s | Visually consistent |
+| Initial kinetic energy | 300 kJ | Kinetic energy Scope |
+| Peak braking demand | 60 kW | Pending numerical check |
+| Peak battery-side regen power | 34 kW | Pending numerical check |
+| Recovered energy | 226.667 kJ | Approximately 227 kJ |
+| Recovery ratio | 75.556% | Approximately 75.5% |
+| Final SOC | 50.10494% | Pending numerical check |
+
+### Energy budget — analytical
+
+| Destination | Energy | Share |
+|---|---:|---:|
+| Battery recovery | 226.667 kJ | 75.56% |
+| Friction braking | 33.333 kJ | 11.11% |
+| Conversion losses | 40.000 kJ | 13.33% |
+
+> These are results for one idealized braking event, not measured real-world EV efficiency or evidence of optimization superiority.
+
+## Reproducibility
+
+Requirements: MATLAB and Simulink (R2026b used locally).
+
+Run the analytical reference check from the repository root:
+
+```matlab
+run('tests/check_analytical_baseline.m')
+```
+
+The original locally tested model and builder are pending upload. See [baseline assumptions](docs/baseline.md), [validation protocol](docs/validation.md) and [parameter configuration](config/baseline_parameters.m).
+
+## Repository map
+
+| Directory | Purpose |
+|---|---|
+| [models](models/) | Versioned Simulink models |
+| [scripts](scripts/) | Model generation |
+| [config](config/) | SI-unit parameters |
+| [tests](tests/) | Regression checks |
+| [research](research/) | Literature and evidence |
+| [datasets](datasets/) | Driving cycles and provenance |
+| [results](results/) | Numerical outputs |
+| [docs](docs/) | Architecture and validation |
+| [reports](reports/) | Research deliverables |
+
+## Development roadmap
+
+| Stage | Deliverable | Status |
+|---|---|---|
+| V0.1 | Mathematical baseline | Built locally; visual checks |
+| V0.2 | Longitudinal dynamics and road loads | Planned |
+| V0.3 | Motor and battery constraints | Planned |
+| V0.4 | Adaptive brake blending | Planned |
+| V0.5 | Standard drive cycles | Planned |
+| V0.6 | Constrained optimization | Planned |
+| V1.0 | Reproducible validated model | Planned |
+
+## Team Asaksham
+
+Sumit (project lead), Rishabh and Subham.
+
+## Research integrity
+
+Report assumptions, units, solver settings and uncertainty. Preserve baseline versions and compare controllers under identical conditions. Do not interpret synthetic simulation results as experimental validation.
+
+See [contribution guidelines](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
+
+---
+
+<div align="center">Team Asaksham · Engineering research in progress</div>
