@@ -9,7 +9,7 @@
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2026b-orange)
 ![Simulink](https://img.shields.io/badge/Simulink-Modelling-blue)
 ![Stage](https://img.shields.io/badge/Stage-Preliminary%20baseline-yellow)
-![Validation](https://img.shields.io/badge/Validation-Visual%20only-lightgrey)
+![Validation](https://img.shields.io/badge/Validation-Analytical%20consistency-blue)
 
 *Recover energy. Quantify losses. Optimize braking.*
 
@@ -52,11 +52,11 @@ The current baseline uses prescribed deceleration, not a closed-loop vehicle pla
 | Initial velocity | 20 m/s | Velocity Scope |
 | Stopping time | 10 s | Visually consistent |
 | Initial kinetic energy | 300 kJ | Kinetic energy Scope |
-| Peak braking demand | 60 kW | Pending numerical check |
-| Peak battery-side regen power | 34 kW | Pending numerical check |
+| Peak braking demand | 60 kW | Visually consistent; numerical check pending |
+| Peak battery-side regen power | 34 kW | Visually consistent; numerical check pending |
 | Recovered energy | 226.667 kJ | Approximately 227 kJ |
 | Recovery ratio | 75.556% | Approximately 75.5% |
-| Final SOC | 50.10494% | Pending numerical check |
+| Final SOC | 50.10494% | Visually consistent; numerical check pending |
 
 ### Energy budget — analytical
 
@@ -98,7 +98,7 @@ The original locally tested model and builder are pending upload. See [baseline 
 
 | Stage | Deliverable | Status |
 |---|---|---|
-| V0.1 | Mathematical baseline | Built locally; visual checks |
+| V0.1 | Mathematical baseline | Built locally; all nine scopes visually consistent |
 | V0.2 | Longitudinal dynamics and road loads | Planned |
 | V0.3 | Motor and battery constraints | Planned |
 | V0.4 | Adaptive brake blending | Planned |
