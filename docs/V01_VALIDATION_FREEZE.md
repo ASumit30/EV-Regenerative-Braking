@@ -2,9 +2,9 @@
 
 Team ASAKSHAM — 25 December 2026
 
-The authoritative baseline is the root-level `EV_Regen_Baseline_V01.slx` (Git blob `059cc23194aadee78b082195621ca4a152cdaff4`). The model in `models/` differs and must not be substituted without validation.
+The authoritative baseline is the `models/EV_Regen_Baseline_V01.slx` (Git blob `059cc23194aadee78b082195621ca4a152cdaff4`). The earlier model is preserved in Git history at commit `f50b5fb7fce44b6fc8fd04447c2846c721272d4d`.
 
-The complete original evidence is preserved in [`EV_Regen_V01_Complete.zip`](../EV_Regen_V01_Complete.zip) (Git blob `427c42711df6ea90afacf30ed470fbf91e2c326c`). Extract the archive to reproduce the run using its included `run_V01_regression.m` and SLX. The standalone script supplied by the team matches the archived script byte-for-byte (SHA-256 `3c7ea43ca8f6824dc16c42ee01120a3996b5fa43e93286b8caa76853fee1ee22`). The existing `tests/run_V01_regression.m` differs from that script.
+The complete original evidence is preserved in [`EV_Regen_V01_Complete.zip`](../EV_Regen_V01_Complete.zip) (Git blob `427c42711df6ea90afacf30ed470fbf91e2c326c`). Extract the archive to reproduce the run using its included `run_V01_regression.m` and SLX. The standalone script supplied by the team matches the archived script byte-for-byte (SHA-256 `3c7ea43ca8f6824dc16c42ee01120a3996b5fa43e93286b8caa76853fee1ee22`). The legacy seven-case script is retained in Git history; use the archive's 21-run script for the full validation.
 
 ## Recorded results
 

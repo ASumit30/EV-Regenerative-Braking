@@ -8,8 +8,8 @@
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2026b-orange)
 ![Simulink](https://img.shields.io/badge/Simulink-Modelling-blue)
-![Stage](https://img.shields.io/badge/Stage-Preliminary%20baseline-yellow)
-![Validation](https://img.shields.io/badge/Validation-Analytical%20consistency-blue)
+![Stage](https://img.shields.io/badge/Stage-V01%20numerically%20verified-green)
+![Validation](https://img.shields.io/badge/Validation-21%2F21%20recorded%20runs-green)
 
 *Recover energy. Quantify losses. Optimize braking.*
 
@@ -50,13 +50,13 @@ The current baseline uses prescribed deceleration, not a closed-loop vehicle pla
 | Metric | Analytical reference | Local evidence |
 |---|---:|---|
 | Initial velocity | 20 m/s | Velocity Scope |
-| Stopping time | 10 s | Visually consistent |
+| Stopping time | 10 s | Numerically checked |
 | Initial kinetic energy | 300 kJ | Kinetic energy Scope |
-| Peak braking demand | 60 kW | Visually consistent; numerical check pending |
-| Peak battery-side regen power | 34 kW | Visually consistent; numerical check pending |
+| Peak braking demand | 60 kW | Numerically checked in recorded regression |
+| Peak battery-side regen power | 34 kW | Numerically checked in recorded regression |
 | Recovered energy | 226.667 kJ | Approximately 227 kJ |
 | Recovery ratio | 75.556% | Approximately 75.5% |
-| Final SOC | 50.10494% | Visually consistent; numerical check pending |
+| Final SOC | 50.10494% | Numerically checked in recorded regression |
 
 ### Energy budget — analytical
 
@@ -78,7 +78,7 @@ Run the analytical reference check from the repository root:
 run('tests/check_analytical_baseline.m')
 ```
 
-The original locally tested model and builder are pending upload. See [baseline assumptions](docs/baseline.md), [validation protocol](docs/validation.md) and [parameter configuration](config/baseline_parameters.m).
+The authoritative model is `models/EV_Regen_Baseline_V01.slx`. Extract [the complete V01 package](EV_Regen_V01_Complete.zip) into a separate working directory, open MATLAB there and run `run_V01_regression('EV_Regen_Baseline_V01.slx')` using the script included in the archive. Recorded results: 21/21 runs passed and 7/7 scenarios converged. See [validation record](docs/V01_VALIDATION_FREEZE.md). See [baseline assumptions](docs/baseline.md), [validation protocol](docs/validation.md) and [parameter configuration](config/baseline_parameters.m).
 
 ## Repository map
 
@@ -98,7 +98,7 @@ The original locally tested model and builder are pending upload. See [baseline 
 
 | Stage | Deliverable | Status |
 |---|---|---|
-| V0.1 | Mathematical baseline | Built locally; all nine scopes visually consistent |
+| V0.1 | Mathematical baseline | Numerically verified; 21/21 recorded runs passed |
 | V0.2 | Longitudinal dynamics and road loads | Planned |
 | V0.3 | Motor and battery constraints | Planned |
 | V0.4 | Adaptive brake blending | Planned |
